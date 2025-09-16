@@ -1,0 +1,20 @@
+{
+  "name": "RoboKillersTeamBAssaultBot",
+  "version": "1.0",
+  "authors": [
+    "AI Assistant"
+  ],
+  "description": "Aggressive hunter that actively seeks and destroys enemies with advanced movement patterns.",
+  "homepage": "",
+  "countryCodes": [
+    "us"
+  ],
+  "gameTypes": [
+    "classic",
+    "melee",
+    "1v1"
+  ],
+  "platform": ".NET 6.0",
+  "programmingLang": "C#"
+}
+

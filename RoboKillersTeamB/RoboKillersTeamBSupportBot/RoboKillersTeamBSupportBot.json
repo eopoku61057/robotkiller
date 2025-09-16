@@ -1,0 +1,20 @@
+{
+  "name": "RoboKillersTeamBSupportBot",
+  "version": "1.0",
+  "authors": [
+    "AI Assistant"
+  ],
+  "description": "Mobile support specialist providing covering fire and adaptive battlefield support.",
+  "homepage": "",
+  "countryCodes": [
+    "us"
+  ],
+  "gameTypes": [
+    "classic",
+    "melee",
+    "1v1"
+  ],
+  "platform": ".NET 6.0",
+  "programmingLang": "C#"
+}
+

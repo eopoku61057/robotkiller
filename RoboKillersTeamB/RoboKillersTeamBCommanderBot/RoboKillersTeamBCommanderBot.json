@@ -1,0 +1,19 @@
+{
+  "name": "RoboKillersTeamBCommanderBot",
+  "version": "1.0",
+  "authors": [
+    "AI Assistant"
+  ],
+  "description": "RoboKillers team commander with radar scanning and coordination capabilities.",
+  "homepage": "",
+  "countryCodes": [
+    "us"
+  ],
+  "gameTypes": [
+    "classic",
+    "melee",
+    "1v1"
+  ],
+  "platform": ".NET 6.0",
+  "programmingLang": "C#"
+}

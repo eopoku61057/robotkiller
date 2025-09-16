@@ -1,0 +1,5 @@
+C:\Code\Hackathon\Day 1\Robocode\sample-bots-csharp-0.32.1\StrategicTeam\SniperBot\obj\Release\net6.0\SniperBot.csproj.AssemblyReference.cache
+C:\Code\Hackathon\Day 1\Robocode\sample-bots-csharp-0.32.1\StrategicTeam\SniperBot\obj\Release\net6.0\SniperBot.GeneratedMSBuildEditorConfig.editorconfig
+C:\Code\Hackathon\Day 1\Robocode\sample-bots-csharp-0.32.1\StrategicTeam\SniperBot\obj\Release\net6.0\SniperBot.AssemblyInfoInputs.cache
+C:\Code\Hackathon\Day 1\Robocode\sample-bots-csharp-0.32.1\StrategicTeam\SniperBot\obj\Release\net6.0\SniperBot.AssemblyInfo.cs
+C:\Code\Hackathon\Day 1\Robocode\sample-bots-csharp-0.32.1\StrategicTeam\SniperBot\obj\Release\net6.0\SniperBot.csproj.CoreCompileInputs.cache

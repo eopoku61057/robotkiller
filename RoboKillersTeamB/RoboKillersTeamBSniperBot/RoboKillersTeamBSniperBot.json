@@ -1,0 +1,20 @@
+{
+  "name": "RoboKillersTeamBSniperBot",
+  "version": "1.0",
+  "authors": [
+    "AI Assistant"
+  ],
+  "description": "Long-range precision shooter with RoboKillers positioning and accurate targeting.",
+  "homepage": "",
+  "countryCodes": [
+    "us"
+  ],
+  "gameTypes": [
+    "classic",
+    "melee",
+    "1v1"
+  ],
+  "platform": ".NET 6.0",
+  "programmingLang": "C#"
+}
+

@@ -1,0 +1,19 @@
+{
+  "name": "RoboKillers",
+  "version": "1.0",
+  "authors": [
+    "AI Assistant"
+  ],
+  "description": "RoboKillers - A lethal 5-bot team with specialized roles:\n- RoboKillersTeamBCommanderBot: Team leader with radar and coordination\n- RoboKillersTeamBDefenderBot: Guards strategic positions\n- RoboKillersTeamBAssaultBot: Aggressive hunter\n- RoboKillersTeamBSniperBot: Long-range precision shooter\n- RoboKillersTeamBSupportBot: Mobile support and flanking",
+  "homepage": "",
+  "countryCodes": [
+    "us"
+  ],
+  "teamMembers": [
+    "RoboKillersTeamBCommanderBot/RoboKillersTeamBCommanderBot",
+    "RoboKillersTeamBDefenderBot/RoboKillersTeamBDefenderBot", 
+    "RoboKillersTeamBAssaultBot/RoboKillersTeamBAssaultBot",
+    "RoboKillersTeamBSniperBot/RoboKillersTeamBSniperBot",
+    "RoboKillersTeamBSupportBot/RoboKillersTeamBSupportBot"
+  ]
+}
