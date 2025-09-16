@@ -10,10 +10,10 @@
     "us"
   ],
   "teamMembers": [
-    "RoboKillersTeamBCommanderBot/RoboKillersTeamBCommanderBot",
-    "RoboKillersTeamBDefenderBot/RoboKillersTeamBDefenderBot", 
-    "RoboKillersTeamBAssaultBot/RoboKillersTeamBAssaultBot",
-    "RoboKillersTeamBSniperBot/RoboKillersTeamBSniperBot",
-    "RoboKillersTeamBSupportBot/RoboKillersTeamBSupportBot"
+    "RoboKillersTeamBCommanderBot",
+    "RoboKillersTeamBDefenderBot", 
+    "RoboKillersTeamBAssaultBot",
+    "RoboKillersTeamBSniperBot",
+    "RoboKillersTeamBSupportBot"
   ]
 }

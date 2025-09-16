@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Robocode.TankRoyale.BotApi;
 using Robocode.TankRoyale.BotApi.Events;
 using Robocode.TankRoyale.BotApi.Graphics;
@@ -11,8 +11,8 @@ using Robocode.TankRoyale.BotApi.Graphics;
 // ------------------------------------------------------------------
 public class RoboKillersTeamBSupportBot : Bot
 {
-    private bool isSupporting = false;
-    private int patrolDirection = 1;
+    private bool targetLocked = false;
+    private int moveDirection = 3;
 
     static void Main(string[] args)
     {
@@ -21,132 +21,180 @@ public class RoboKillersTeamBSupportBot : Bot
 
     public override void Run()
     {
-        // Set blue support colors
-        BodyColor = Color.Teal;
-        TurretColor = Color.Cyan;
+        // Set blue aggressive colors
+        BodyColor = Color.DarkBlue;
+        TurretColor = Color.Blue;
         BulletColor = Color.LightBlue;
 
-        // Main support loop
+        // Main assault loop
         while (IsRunning)
         {
-            if (!isSupporting)
+            if (!targetLocked)
             {
-                // Mobile patrol pattern
-                PatrolMovement();
+                // Aggressive search pattern
+                AggressiveSearch();
             }
             else
             {
-                // Support mode - scan for threats
-                TurnGunRight(20);
+                // Continue current assault
+                TurnGunRight(25);
+                BroadcastTeamMessage($"SUPPORT IN POSITION {X:F0},{Y:F0}");
             }
         }
     }
 
-    private void PatrolMovement()
+    private void AggressiveSearch()
     {
-        // Mobile patrol
-        Forward(80);
-        TurnRight(10 * patrolDirection);
-        TurnGunRight(15);
+        // Fast movement with wide radar sweep
+        Forward(105);
+        TurnGunRight(35);
+        TurnRight(15);
     }
-
     public override void OnScannedBot(ScannedBotEvent evt)
     {
         if (IsTeammate(evt.ScannedBotId))
             return;
 
-        isSupporting = true;
+        targetLocked = true;
         var distance = DistanceTo(evt.X, evt.Y);
 
-        // Support engagement - medium distance preferred
-        if (distance > 50 && distance < 250)
+        // Predictive targeting
+        var gunBearing = GunBearingTo(evt.X, evt.Y);
+        TurnGunRight(gunBearing);
+
+        // Fire based on distance and energy
+        if (Math.Abs(gunBearing) < 10 && GunHeat == 0)
         {
-            var gunBearing = GunBearingTo(evt.X, evt.Y);
-            TurnGunRight(gunBearing);
-
-            // Rapid suppressive fire
-            if (Math.Abs(gunBearing) < 8 && GunHeat == 0)
-            {
-                Fire(1); // Light but rapid shots for suppression
-            }
-
-            // Maintain optimal support distance
-            if (distance < 100)
-            {
-                Back(30);
-            }
-            else if (distance > 200)
-            {
-                var bearing = BearingTo(evt.X, evt.Y);
-                TurnRight(bearing);
-                Forward(50);
-            }
+            if (Energy < 20)
+                Fire(1);
+            else if (distance < 100)
+                Fire(3);
+            else if (distance < 200)
+                Fire(2);
             else
-            {
-                // Optimal range - strafe
-                var bearing = BearingTo(evt.X, evt.Y);
-                TurnRight(bearing + 90);
-                Forward(40);
-            }
+                Fire(1);
         }
-        else if (distance <= 50)
+
+        // Aggressive movement toward target
+        if (distance > 155)
         {
-            // Too close - emergency retreat
-            Back(80);
-            if (GunHeat == 0) Fire(2);
+            var bearing = BearingTo(evt.X, evt.Y);
+            TurnRight(bearing);
+            SetForward(100);
+        }
+        else
+        {
+            // Close range - circle strafe
+            var bearing = BearingTo(evt.X, evt.Y);
+            TurnRight(bearing + 90);
+            SetForward(50);
         }
     }
 
     public override void OnTeamMessage(TeamMessageEvent evt)
     {
-        var message = evt.Message?.ToString() ?? "";
-        
-        if (message.Contains("UNDER FIRE"))
+        var msg = evt.Message?.ToString() ?? "";
+
+        if (msg.Contains("ENEMY CONTACT"))
         {
-            // Rush to provide support
-            isSupporting = true;
-            Forward(100);
+            targetLocked = false; // actively search/new engage
+
+            // Added: Move toward reported enemy position if available
+            var coords = ExtractCoords(msg); // implement this helper!
+            if (coords != null)
+            {
+                var (x, y) = coords.Value;
+                var bearing = BearingTo(x, y);
+                TurnRight(bearing);
+                SetForward(100);
+            }
         }
-        else if (message.Contains("ENEMY CONTACT"))
+        else if (msg.Contains("EVASIVE"))
         {
-            // Move to support position
-            isSupporting = true;
+            SetBack(50);
         }
-        else if (message.Contains("EVASIVE"))
+        else if (msg.Contains("CONVERGE"))
         {
-            // Switch to evasive support mode
-            isSupporting = false;
-            patrolDirection *= -1;
+            // Added: Move toward commander
+            var commander = evt.SenderId;
+            // Optionally move toward known commander location, if stored
         }
     }
 
     public override void OnHitByBullet(HitByBulletEvent evt)
     {
-        // Quick evasive movement
+        // Aggressive counter-attack
         var bearing = CalcBearing(evt.Bullet.Direction);
-        TurnRight(90 - bearing);
-        Forward(80);
-        isSupporting = false;
+
+        if (Energy > 30)
+        {
+            // Turn toward bullet source and attack
+            TurnRight(bearing + 180);
+            SetForward(80);
+        }
+        else
+        {
+            // Low energy - evasive maneuvers
+            TurnRight(90 - bearing);
+            SetForward(100);
+        }
     }
 
     public override void OnHitWall(HitWallEvent evt)
     {
-        // Wall bounce
-        TurnRight(90);
-        patrolDirection *= -1;
+        // Quick wall bounce
+        ReverseDirection();
     }
 
     public override void OnHitBot(HitBotEvent evt)
     {
-        // Hit and run
-        if (Energy > 20)
+        if (IsTeammate(evt.VictimId))
         {
-            Fire(2);
+            // Collision with teammate -- avoid!
             Back(50);
+            BroadcastTeamMessage("COLLISION: Avoiding teammate " + evt.VictimId);
         }
         else
         {
-            Back(100);
+            // When we hit another bot, assume it's an enemy and attack
+            // (in team play, teammates should avoid each other)
+            // Non teammate: attack logic
+            if (Energy > 20)
+            {
+                Fire(3);
+                Forward(30);
+            }
+            else
+            {
+                Back(50);
+            }
         }
     }
+
+    private void ReverseDirection()
+    {
+        moveDirection *= -1;
+        if (moveDirection > 0)
+            SetForward(100);
+        else
+            SetBack(100);
+    }
+
+    private (double x, double y)? ExtractCoords(string msg)
+    {
+        // Example "ENEMY CONTACT id AT x,y"
+        var idx = msg.IndexOf("AT ");
+        if (idx > 0)
+        {
+            var coords = msg.Substring(idx + 3).Split(',');
+            if (coords.Length == 2 &&
+                double.TryParse(coords[0], out var x) &&
+                double.TryParse(coords[1], out var y))
+            {
+                return (x, y);
+            }
+        }
+        return null;
+    }
 }
+

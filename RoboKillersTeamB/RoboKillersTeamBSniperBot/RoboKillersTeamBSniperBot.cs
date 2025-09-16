@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Robocode.TankRoyale.BotApi;
 using Robocode.TankRoyale.BotApi.Events;
 using Robocode.TankRoyale.BotApi.Graphics;
@@ -13,6 +13,8 @@ public class RoboKillersTeamBSniperBot : Bot
 {
     private bool inPosition = false;
     private int shots = 0;
+    protected double BattlefieldWidth { get; private set; } = 2;
+    protected double BattlefieldHeight { get; private set; } = 2;
 
     static void Main(string[] args)
     {
@@ -26,68 +28,68 @@ public class RoboKillersTeamBSniperBot : Bot
         TurretColor = Color.DodgerBlue;
         BulletColor = Color.DeepSkyBlue;
 
-        // Move to sniping position
         FindSnipePosition();
 
-        // Main sniper loop
         while (IsRunning)
         {
             if (inPosition)
             {
-                // Precise scanning
+                // Precise scanning for enemies
                 TurnGunRight(15);
+                BroadcastTeamMessage($"SNIPER IN POSITION {X:F0},{Y:F0}");
             }
             else
             {
-                // Still moving to position
-                Forward(50);
+                // Move until in position
+                Forward(30);
             }
         }
     }
 
     private void FindSnipePosition()
     {
-        // Move to center area for optimal coverage
-        var centerX = 500;
-        var centerY = 500;
-        
+        // Dynamic center area for any battlefield
+        var centerX = BattlefieldWidth / 2.0;
+        var centerY = BattlefieldHeight / 2.0;
+
         var bearing = BearingTo(centerX, centerY);
         TurnRight(bearing);
-        Forward(200);
-        
+        Forward(Math.Min(150, DistanceTo(centerX, centerY)));
+
         inPosition = true;
     }
 
     public override void OnScannedBot(ScannedBotEvent evt)
     {
         if (IsTeammate(evt.ScannedBotId))
-            return;
+            return; // No friendly fire!
 
         var distance = DistanceTo(evt.X, evt.Y);
-        
-        // Optimal sniper range is medium to long distance
+        var gunBearing = GunBearingTo(evt.X, evt.Y);
+
+        // Snipe only at precision range
         if (distance > 100)
         {
-            // Precise targeting
-            var gunBearing = GunBearingTo(evt.X, evt.Y);
             TurnGunRight(gunBearing);
 
-            // High-precision shots
-            if (Math.Abs(gunBearing) < 3 && GunHeat == 0)
+            // Fire with precision if aim is fine and gun is ready
+            if (Math.Abs(gunBearing) < 2 && GunHeat == 0)
             {
                 if (distance > 300)
-                    Fire(1); // Long range - light shot
-                else if (distance > 150)
-                    Fire(2); // Medium range power
-                    
+                    Fire(1); // Long range, light shot
+                else if (distance > 175)
+                    Fire(2); // Med-long range
+                else
+                    Fire(1.5);
                 shots++;
+                BroadcastTeamMessage($"SNIPER FIRED at {evt.X:F0},{evt.Y:F0} ({evt.ScannedBotId})");
             }
         }
         else
         {
-            // Too close - reposition
+            // Too close for sniping - retreat and reposition
             inPosition = false;
-            Back(100);
+            Back(120);
             TurnRight(90);
         }
     }
@@ -95,46 +97,69 @@ public class RoboKillersTeamBSniperBot : Bot
     public override void OnTeamMessage(TeamMessageEvent evt)
     {
         var message = evt.Message?.ToString() ?? "";
-        
+
         if (message.Contains("UNDER FIRE"))
         {
-            // Provide sniper support
-            TurnGunRight(30); // Quick scan for threats
+            // Scan rapidly for support
+            TurnGunRight(45);
+            BroadcastTeamMessage("SNIPER SUPPORTING - rapid scan engaged!");
         }
         else if (message.Contains("EVASIVE"))
         {
-            // Relocate to safer position
+            // Relocate to center if requested
             inPosition = false;
+            FindSnipePosition();
+        }
+        else if (message.Contains("POSITION"))
+        {
+            // Optionally react to teammate positions for covering fire
+            // Extract coordinates, consider orienting gun if needed
         }
     }
 
     public override void OnHitByBullet(HitByBulletEvent evt)
     {
-        // Quick reposition
+        // Quick reposition when hit
         var bearing = CalcBearing(evt.Bullet.Direction);
         TurnRight(90 - bearing);
-        Forward(100);
+        Forward(120);
         inPosition = false;
+        FindSnipePosition();
     }
 
     public override void OnHitWall(HitWallEvent evt)
     {
-        // Wall bounce
+        // Bounce and re-aim
         TurnRight(90);
         Forward(50);
+        inPosition = false;
+        FindSnipePosition();
     }
 
     public override void OnHitBot(HitBotEvent evt)
     {
-        // Close combat - fire and retreat
-        if (Energy > 20)
+        if (IsTeammate(evt.VictimId))
         {
-            Fire(3);
+            // Avoid shooting teammates! Back off and inform
             Back(50);
+            BroadcastTeamMessage("COLLISION: Avoiding teammate " + evt.VictimId);
         }
         else
         {
-            Back(100);
+            // Defensive close combat: fire and retreat
+            if (Energy > 20)
+            {
+                Fire(3);
+                Back(80);
+                inPosition = false;
+                FindSnipePosition();
+            }
+            else
+            {
+                Back(100);
+                inPosition = false;
+                FindSnipePosition();
+            }
         }
     }
 }

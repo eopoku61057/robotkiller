@@ -1,0 +1,12 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\RoboKillersTeamBAssaultBot",
+    "\\RoboKillersTeamBCommanderBot",
+    "\\RoboKillersTeamBDefenderBot",
+    "\\RoboKillersTeamBSniperBot",
+    "\\RoboKillersTeamBSupportBot"
+  ],
+  "SelectedNode": "\\RoboKillersTeamBSniperBot\\RoboKillersTeamBSniperBot.cs",
+  "PreviewInSolutionExplorer": false
+}

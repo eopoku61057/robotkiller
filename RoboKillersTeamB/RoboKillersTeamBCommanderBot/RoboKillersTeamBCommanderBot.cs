@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Robocode.TankRoyale.BotApi;
 using Robocode.TankRoyale.BotApi.Events;
 using Robocode.TankRoyale.BotApi.Graphics;
@@ -112,16 +112,26 @@ public class RoboKillersTeamBCommanderBot : Bot
 
     public override void OnHitBot(HitBotEvent evt)
     {
-        // When we hit another bot, assume it's an enemy and attack
-        // (in team play, teammates should avoid each other)
-        if (Energy > 20)
+
+        if (IsTeammate(evt.VictimId))
         {
-            Fire(3);
-            Forward(30);
+            // Collision with teammate -- avoid!
+            Back(50);
+            BroadcastTeamMessage("COLLISION: Avoiding teammate " + evt.VictimId);
         }
         else
         {
-            Back(50);
+            // When we hit another bot, assume it's an enemy and attack
+            // (in team play, teammates should avoid each other)
+            if (Energy > 20)
+            {
+                Fire(3);
+                Forward(30);
+            }
+            else
+            {
+                Back(50);
+            }
         }
     }
 

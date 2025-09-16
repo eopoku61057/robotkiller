@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Robocode.TankRoyale.BotApi;
 using Robocode.TankRoyale.BotApi.Events;
 using Robocode.TankRoyale.BotApi.Graphics;
@@ -93,17 +93,31 @@ public class RoboKillersTeamBAssaultBot : Bot
 
     public override void OnTeamMessage(TeamMessageEvent evt)
     {
-        var message = evt.Message?.ToString() ?? "";
-        
-        if (message.Contains("ENEMY CONTACT"))
+        var msg = evt.Message?.ToString() ?? "";
+
+        if (msg.Contains("ENEMY CONTACT"))
         {
-            // Rush to support
-            targetLocked = false; // Reset to search for new targets
+            targetLocked = false; // actively search/new engage
+
+            // Added: Move toward reported enemy position if available
+            var coords = ExtractCoords(msg); // implement this helper!
+            if (coords != null)
+            {
+                var (x, y) = coords.Value;
+                var bearing = BearingTo(x, y);
+                TurnRight(bearing);
+                SetForward(100);
+            }
         }
-        else if (message.Contains("EVASIVE"))
+        else if (msg.Contains("EVASIVE"))
         {
-            // Use hit-and-run tactics
             SetBack(50);
+        }
+        else if (msg.Contains("CONVERGE"))
+        {
+            // Added: Move toward commander
+            var commander = evt.SenderId;
+            // Optionally move toward known commander location, if stored
         }
     }
 
@@ -134,16 +148,26 @@ public class RoboKillersTeamBAssaultBot : Bot
 
     public override void OnHitBot(HitBotEvent evt)
     {
-        // When we hit another bot, assume it's an enemy and attack
-        // (in team play, teammates should avoid each other)
-        if (Energy > 20)
+        if (IsTeammate(evt.VictimId))
         {
-            Fire(3);
-            Forward(30);
+            // Collision with teammate -- avoid!
+            Back(50);
+            BroadcastTeamMessage("COLLISION: Avoiding teammate " + evt.VictimId);
         }
         else
         {
-            Back(50);
+            // When we hit another bot, assume it's an enemy and attack
+            // (in team play, teammates should avoid each other)
+            // Non teammate: attack logic
+            if (Energy > 20)
+            {
+                Fire(3);
+                Forward(30);
+            }
+            else
+            {
+                Back(50);
+            }
         }
     }
 
@@ -154,5 +178,22 @@ public class RoboKillersTeamBAssaultBot : Bot
             SetForward(100);
         else
             SetBack(100);
+    }
+
+    private (double x, double y)? ExtractCoords(string msg)
+    {
+        // Example "ENEMY CONTACT id AT x,y"
+        var idx = msg.IndexOf("AT ");
+        if (idx > 0)
+        {
+            var coords = msg.Substring(idx + 3).Split(',');
+            if (coords.Length == 2 &&
+                double.TryParse(coords[0], out var x) &&
+                double.TryParse(coords[1], out var y))
+            {
+                return (x, y);
+            }
+        }
+        return null;
     }
 }

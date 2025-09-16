@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "yJb+2+U5bEs=",
+  "dgSpecHash": "I5UVif1QR4o=",
   "success": true,
-  "projectFilePath": "C:\\Users\\emmanuel.opoku\\Desktop\\EnemyBot\\RoboKillersTeamB\\RoboKillersTeamBSupportBot\\RoboKillersTeamBSupportBot.csproj",
+  "projectFilePath": "C:\\Users\\emmanuel.opoku\\Desktop\\EnermyTeamC\\RoboKillersTeamB\\RoboKillersTeamBSupportBot\\RoboKillersTeamBSupportBot.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\emmanuel.opoku\\.nuget\\packages\\jetbrains.annotations\\2024.3.0\\jetbrains.annotations.2024.3.0.nupkg.sha512",
     "C:\\Users\\emmanuel.opoku\\.nuget\\packages\\microsoft.extensions.configuration\\6.0.0\\microsoft.extensions.configuration.6.0.0.nupkg.sha512",
@@ -20,5 +20,15 @@
     "C:\\Users\\emmanuel.opoku\\.nuget\\packages\\system.text.encodings.web\\6.0.0\\system.text.encodings.web.6.0.0.nupkg.sha512",
     "C:\\Users\\emmanuel.opoku\\.nuget\\packages\\system.text.json\\6.0.0\\system.text.json.6.0.0.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "message": "Error occurred while getting package vulnerability data: Unable to load the service index for source https://aiworldwide.pkgs.visualstudio.com/_packaging/MasterFeed/nuget/v3/index.json.",
+      "projectPath": "C:\\Users\\emmanuel.opoku\\Desktop\\EnermyTeamC\\RoboKillersTeamB\\RoboKillersTeamBSupportBot\\RoboKillersTeamBSupportBot.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\emmanuel.opoku\\Desktop\\EnermyTeamC\\RoboKillersTeamB\\RoboKillersTeamBSupportBot\\RoboKillersTeamBSupportBot.csproj",
+      "targetGraphs": []
+    }
+  ]
 }

@@ -54,3 +54,4 @@ C:\Users\emmanuel.opoku\Desktop\EnemyBot\RoboKillersTeamB\RoboKillersTeamBComman
 C:\Users\emmanuel.opoku\Desktop\EnemyBot\RoboKillersTeamB\RoboKillersTeamBCommanderBot\obj\Release\net6.0\RoboKillersTeamBCommanderBot.pdb
 C:\Users\emmanuel.opoku\Desktop\EnemyBot\RoboKillersTeamB\RoboKillersTeamBCommanderBot\obj\Release\net6.0\RoboKillersTeamBCommanderBot.genruntimeconfig.cache
 C:\Users\emmanuel.opoku\Desktop\EnemyBot\RoboKillersTeamB\RoboKillersTeamBCommanderBot\obj\Release\net6.0\ref\RoboKillersTeamBCommanderBot.dll
+C:\Users\emmanuel.opoku\Desktop\EnemyBot\RoboKillersTeamB\RoboKillersTeamBCommanderBot\obj\Release\net6.0\RoboKillersTeamBCommanderBot.sourcelink.json
